@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$ and a real exponent $x$, sum over all positive divisors of $n$.\n\n$$S(n,x)=\\sum_{d\\mid n,\\ d>0}d^x.$$",
+      "id": "divisor-power-sum",
+      "lean_fragment": "  let divisorPowerSum (n : ℕ) (x : ℝ) : ℝ :=\n    Finset.sum n.divisors (fun d : ℕ => (d : ℝ) ^ x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $R(n,x)$ mean that $n>0$ and $S(m,x)<S(n,x)$ for every positive integer $m<n$.",
+      "id": "strict-record",
+      "lean_fragment": "  let strictDivisorPowerRecord (n : ℕ) (x : ℝ) : Prop :=\n    0 < n ∧ ∀ m : ℕ, 0 < m → m < n →\n      divisorPowerSum m x < divisorPowerSum n x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The condition is vacuous at $n=1$ because there is no positive predecessor. The exponent is fixed throughout each comparison.",
+      "id": "record-at-one",
+      "lean_fragment": "  let strictDivisorPowerRecord (n : ℕ) (x : ℝ) : Prop :=\n    0 < n ∧ ∀ m : ℕ, 0 < m → m < n →\n      divisorPowerSum m x < divisorPowerSum n x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At $x=0$ the sum counts the divisors, and its strict records are the highly composite numbers.",
+      "id": "highly-composite-endpoint",
+      "lean_fragment": "      (strictDivisorPowerRecord n 0 ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A deeply composite number is a strict record at every real exponent at or below some negative real threshold, which may depend on $n$.",
+      "id": "deeply-composite-endpoint",
+      "lean_fragment": "        ∃ B : ℝ, B < 0 ∧ ∀ x : ℝ, x ≤ B →\n          strictDivisorPowerRecord n x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Switkay conjectured that OEIS A396596 is the union of the highly composite and deeply composite numbers. In the notation below, the conjecture asserts that every positive integer $n$ satisfies\n\n$$\n\\begin{aligned}\n&\\left(\\exists x\\in\\mathbb{R},\\ x\\le 0 \\land R(n,x)\\right)\\\\\n&\\qquad\\Longleftrightarrow\n\\left(R(n,0)\\lor\n\\left(\\exists B\\in\\mathbb{R},\\ B<0\\land\n\\forall x\\in\\mathbb{R},\\ (x\\le B\\Rightarrow R(n,x))\\right)\\right).\n\\end{aligned}\n$$",
+      "id": "universal-union-conjecture",
+      "lean_fragment": "  ∀ n : ℕ, 0 < n →\n    ((∃ x : ℝ, x ≤ 0 ∧ strictDivisorPowerRecord n x) ↔\n      (strictDivisorPowerRecord n 0 ∨\n        ∃ B : ℝ, B < 0 ∧ ∀ x : ℝ, x ≤ B →\n          strictDivisorPowerRecord n x))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-835ec1bd58faba73a92f792d60b0631b7c040769",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement expresses equality of the two sets through membership for every positive integer. The fixed Trureturing declaration gives a strict record at exponent minus four outside both endpoint classes and thereby disproves the conjecture.",
+      "credit": "Hal M. Switkay proposed the conjecture in OEIS A396596 and published a counterexample there on 5 October 2026. Matthew Vandermast contributed the deeply composite sequence A095848. The Trureturing repository supplies the fixed formal refutation.",
+      "motivation": "Switkay asked whether the highly composite and deeply composite numbers together exhaust the strict divisor-power records attained at some nonpositive real exponent.",
+      "statement": "Switkay conjectured that OEIS A396596 is the union of the highly composite and deeply composite numbers. In the notation below, the conjecture asserts that every positive integer $n$ satisfies\n\n$$\n\\begin{aligned}\n&\\left(\\exists x\\in\\mathbb{R},\\ x\\le 0 \\land R(n,x)\\right)\\\\\n&\\qquad\\Longleftrightarrow\n\\left(R(n,0)\\lor\n\\left(\\exists B\\in\\mathbb{R},\\ B<0\\land\n\\forall x\\in\\mathbb{R},\\ (x\\le B\\Rightarrow R(n,x))\\right)\\right).\n\\end{aligned}\n$$",
+      "title": "Switkay’s divisor-power record union conjecture"
+    },
+    "zh": {
+      "contribution": "形式化对每个正整数陈述两个集合的成员资格等价。Trureturing 的固定声明给出一个在指数为负四时创下严格纪录且处于两类之外的正整数，从而否证完整猜想。",
+      "credit": "Hal M. Switkay 在 OEIS A396596 提出猜想，并于 2026 年 10 月 5 日在该条目发表反例。Matthew Vandermast 贡献了深度合成数数列 A095848。Trureturing 仓库提供固定版本的形式化否证。",
+      "motivation": "Switkay 问，在某个非正实指数处创下严格约数幂和纪录的正整数，是否恰为高度合成数与深度合成数的并集。",
+      "statement": "Switkay 猜想，OEIS A396596 恰为高度合成数与深度合成数的并集。采用下文记号，猜想断言每个正整数 $n$ 都满足\n\n$$\n\\begin{aligned}\n&\\left(\\exists x\\in\\mathbb{R},\\ x\\le 0 \\land R(n,x)\\right)\\\\\n&\\qquad\\Longleftrightarrow\n\\left(R(n,0)\\lor\n\\left(\\exists B\\in\\mathbb{R},\\ B<0\\land\n\\forall x\\in\\mathbb{R},\\ (x\\le B\\Rightarrow R(n,x))\\right)\\right).\n\\end{aligned}\n$$",
+      "title": "Switkay 的约数幂和纪录合并猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-231506-9512-SwitkayDivisorPowerRecordUnionConjecture",
+  "review_scope": {
+    "boundary_cases": "At one the positive predecessor set is empty. Exponent zero counts positive divisors, ties fail strictness, and the negative threshold is included in its half-line.",
+    "correspondence": {
+      "conclusion": "A positive natural is a strict record at some nonpositive real exponent if and only if it is highly composite or deeply composite.",
+      "correspondence": "The quantified Lean equivalence is membership equality for the original union. The English and Chinese statements preserve the same domains, inequalities and quantifier order.",
+      "definitions": "The target uses all positive divisors, casts them to the reals, compares sums strictly at the same exponent, and defines the endpoint classes via zero and eventual negative records.",
+      "hypotheses": "The candidate is a positive natural, comparisons cover all its smaller positive naturals, and the exponents and eventual threshold are real.",
+      "reviewer": "site-review-2SWh9XgF38TaHOKv6Q0x1RoISQst45QbCTvhCF4-HZI",
+      "scope": "This review covers the historical conjecture. Switkay’s October comment also asks for the least counterexample over negative exponents, which is a separate extremal problem.",
+      "source_statement": "OEIS A396596 revision 73 preserves Switkay’s assertion in the first COMMENTS paragraph that its sequence equals the union of the highly composite and deeply composite numbers."
+    },
+    "dependencies": "The frozen target uses Mathlib’s real powers and finite positive divisor sets. The OEIS revision supplies the conjecture and the fixed Trureturing declaration supplies its negation.",
+    "domains": "Candidates, predecessors and divisors are positive naturals. Exponents, thresholds and divisor-power sums are real.",
+    "nonvacuity": "One satisfies both sides for concrete exponents. The real domain of eventuality is nonempty for every negative threshold and larger candidates have positive predecessors.",
+    "preparer": "site-publication-835ec1bd58faba73a92f792d60b0631b7c040769",
+    "reviewer": "site-review-2SWh9XgF38TaHOKv6Q0x1RoISQst45QbCTvhCF4-HZI",
+    "source_sha256": "f346927225ec0a395c6865ef058f7410e692a20bb292b4b993923bee37c5c1bd",
+    "target_digest": "aca1238c89c16e9a488cb755b3223b46b4154f96c1d19bb6a5ac28b25d8fb699"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hal M. Switkay"
+    ],
+    "locator": "OEIS A396596, revision 73, NAME and first COMMENTS paragraph",
+    "path": "README.md",
+    "prior_credit": "Hal M. Switkay posed the conjecture in OEIS A396596 and published a counterexample there on 5 October 2026. The endpoint classes are identified in that entry by OEIS A002182 and A095848.",
+    "revision": "835ec1bd58faba73a92f792d60b0631b7c040769",
+    "sha256": "f346927225ec0a395c6865ef058f7410e692a20bb292b4b993923bee37c5c1bd"
+  },
+  "source_digest": "f346927225ec0a395c6865ef058f7410e692a20bb292b4b993923bee37c5c1bd",
+  "sources": {
+    "README.md": {
+      "sha256": "f346927225ec0a395c6865ef058f7410e692a20bb292b4b993923bee37c5c1bd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Pow.Real\nimport Mathlib.NumberTheory.ArithmeticFunction.Misc\n\ndef wishpool_target_prop : Prop :=\n  let divisorPowerSum (n : ℕ) (x : ℝ) : ℝ :=\n    Finset.sum n.divisors (fun d : ℕ => (d : ℝ) ^ x)\n  let strictDivisorPowerRecord (n : ℕ) (x : ℝ) : Prop :=\n    0 < n ∧ ∀ m : ℕ, 0 < m → m < n →\n      divisorPowerSum m x < divisorPowerSum n x\n  ∀ n : ℕ, 0 < n →\n    ((∃ x : ℝ, x ≤ 0 ∧ strictDivisorPowerRecord n x) ↔\n      (strictDivisorPowerRecord n 0 ∨\n        ∃ B : ℝ, B < 0 ∧ ∀ x : ℝ, x ≤ B →\n          strictDivisorPowerRecord n x))\n",
+    "state": "preparing",
+    "target_digest": "aca1238c89c16e9a488cb755b3223b46b4154f96c1d19bb6a5ac28b25d8fb699"
+  },
+  "target_id": "proposition"
+}
