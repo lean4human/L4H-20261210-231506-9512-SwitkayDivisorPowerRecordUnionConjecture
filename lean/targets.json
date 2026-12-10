@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-231506-9512-SwitkayDivisorPowerRecordUnionConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Switkay conjectured that OEIS A396596 is the union of the highly composite and deeply composite numbers. In the notation below, the conjecture asserts that every positive integer $n$ satisfies\n\n$$\n\\begin{aligned}\n&\\left(\\exists x\\in\\mathbb{R},\\ x\\le 0 \\land R(n,x)\\right)\\\\\n&\\qquad\\Longleftrightarrow\n\\left(R(n,0)\\lor\n\\left(\\exists B\\in\\mathbb{R},\\ B<0\\land\n\\forall x\\in\\mathbb{R},\\ (x\\le B\\Rightarrow R(n,x))\\right)\\right).\n\\end{aligned}\n$$",
+          "title": "Switkay’s divisor-power record union conjecture",
+          "value": "The conjecture asks whether two families account for all divisor-power records over the nonpositive real exponents."
+        },
+        "zh": {
+          "statement": "Switkay 猜想，OEIS A396596 恰为高度合成数与深度合成数的并集。采用下文记号，猜想断言每个正整数 $n$ 都满足\n\n$$\n\\begin{aligned}\n&\\left(\\exists x\\in\\mathbb{R},\\ x\\le 0 \\land R(n,x)\\right)\\\\\n&\\qquad\\Longleftrightarrow\n\\left(R(n,0)\\lor\n\\left(\\exists B\\in\\mathbb{R},\\ B<0\\land\n\\forall x\\in\\mathbb{R},\\ (x\\le B\\Rightarrow R(n,x))\\right)\\right).\n\\end{aligned}\n$$",
+          "title": "Switkay 的约数幂和纪录合并猜想",
+          "value": "该猜想询问两类合成数是否已经涵盖非正实指数下的全部约数幂和纪录。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hal M. Switkay"
+        ],
+        "locator": "OEIS A396596, revision 73, NAME and first COMMENTS paragraph",
+        "path": "README.md",
+        "prior_credit": "Hal M. Switkay posed the conjecture in OEIS A396596 and published a counterexample there on 5 October 2026. The endpoint classes are identified in that entry by OEIS A002182 and A095848.",
+        "revision": "835ec1bd58faba73a92f792d60b0631b7c040769",
+        "sha256": "f346927225ec0a395c6865ef058f7410e692a20bb292b4b993923bee37c5c1bd"
+      },
+      "state": "preparing",
+      "target_digest": "aca1238c89c16e9a488cb755b3223b46b4154f96c1d19bb6a5ac28b25d8fb699"
+    }
+  }
 }
