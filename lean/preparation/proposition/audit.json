@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For one the divisor set consists of one alone, so the sum is one for every real exponent. At exponent zero every positive divisor contributes one.",
+      "clause": "divisor-power-sum",
+      "conclusion": "The real-valued finite sum agrees with the divisor-power expression in the manuscript, including its divisibility and positivity restrictions.",
+      "definitions": "Nat.divisors supplies a finset with one entry for each positive divisor. Every entry is cast to the reals before taking its real power.",
+      "dependencies": "The target uses the Mathlib finite divisor set, finite summation, and real power on positive natural divisors cast to the reals.",
+      "hypotheses": "The claim and all record comparisons use the sum at positive natural inputs, so every summand has a positive base.",
+      "nonvacuity": "Each positive natural has at least the divisor one, so the admissible divisor sums have at least one summand.",
+      "quantifiers": "The sum is specified for each positive natural candidate and each real exponent. Its index runs over the positive divisors of that candidate.",
+      "scope_and_credit": "The divisor-power sum comes from the NAME field of Switkay’s A396596. The manuscript spells out the positive divisors used in that entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One is the first positive natural and has no positive predecessor. At any larger candidate, a predecessor with an equal sum prevents a strict record.",
+      "clause": "strict-record",
+      "conclusion": "The Lean predicate preserves the direction and strictness of the record condition, so an equality with a predecessor defeats the record.",
+      "definitions": "A strict record means the sum at each positive predecessor is strictly smaller than the sum at the candidate.",
+      "dependencies": "The predicate calls the local divisor-power sum at both naturals and uses strict real order for the comparison.",
+      "hypotheses": "The definition requires a positive candidate and compares only positive smaller naturals. The same exponent occurs on each side of every inequality.",
+      "nonvacuity": "For every candidate greater than one the set of predecessors contains one. For one the record holds at every real exponent.",
+      "quantifiers": "For each candidate and exponent, the condition quantifies over every positive natural predecessor at the same fixed real exponent.",
+      "scope_and_credit": "This clause formalizes the record convention used in A396596 and the strict comparison spelled out in the A095848 source note.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target admits one as the initial record at all real exponents. Zero lies outside the positive candidate domain.",
+      "clause": "record-at-one",
+      "conclusion": "At one the quantified implications hold for every real exponent, exactly as the frozen manuscript states.",
+      "definitions": "The record condition consists of positivity and the strict predecessor comparisons, which are vacuous for the candidate one.",
+      "dependencies": "The boundary case follows from the order of natural numbers together with the positivity guard in the local record predicate.",
+      "hypotheses": "A predecessor must satisfy both positivity and strict inequality with the candidate. No natural qualifies when the candidate is one.",
+      "nonvacuity": "One supplies a record at the admissible exponent zero, and one is a positive predecessor for every greater candidate.",
+      "quantifiers": "The real exponent stays fixed while the inner universal quantifier ranges over positive naturals below the candidate.",
+      "scope_and_credit": "The boundary at one follows from the common record definition and agrees with the first term listed by Switkay in A396596.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A tie in divisor counts fails strictness. One qualifies at exponent zero because no positive natural precedes it.",
+      "clause": "highly-composite-endpoint",
+      "conclusion": "The zero-exponent disjunct is precisely membership in the highly composite class referenced as A002182.",
+      "definitions": "Each positive divisor raised to exponent zero contributes one. The sum at zero equals the cardinality of the divisor set.",
+      "dependencies": "The zero-exponent identity for real powers turns each term in the finite divisor sum into one. The strict comparison comes from the same record predicate.",
+      "hypotheses": "The candidate and its predecessors remain positive. Strict comparison of divisor counts is inherited from the record definition.",
+      "nonvacuity": "One is highly composite and witnesses the zero-exponent case on both sides of the conjectured equivalence.",
+      "quantifiers": "For each positive candidate, the first right-hand alternative applies the strict record predicate at the single real exponent zero.",
+      "scope_and_credit": "A396596’s first COMMENTS paragraph identifies the highly composite class A002182 with exponent zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The threshold itself is included. If the source uses a strict upper bound for the eventual range, decreasing that bound by one gives an equivalent inclusive half-line.",
+      "clause": "deeply-composite-endpoint",
+      "conclusion": "The Lean eventual clause expresses the sufficiently negative exponent criterion for the deeply composite class referenced as A095848.",
+      "definitions": "The eventual condition applies the same strict record predicate for all exponents in an entire lower half-line.",
+      "dependencies": "This clause uses the local strict record predicate and the order of the reals. A095848’s definition is read in A396596’s real-exponent setting.",
+      "hypotheses": "The threshold is strictly negative and can depend on the candidate. Each exponent at or below it must beat every admissible predecessor.",
+      "nonvacuity": "Every negative real threshold has exponents at or below it. At one the strict record condition holds throughout each such half-line.",
+      "quantifiers": "For each candidate the eventual condition has one existential negative real threshold and quantifies over every real exponent at or below it.",
+      "scope_and_credit": "A396596 references A095848 for this class. The fixed TrureTuring source note credits that entry to Matthew Vandermast.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One satisfies both sides. The implication into the union fails at a strict record witnessed by a negative exponent when the zero and eventual negative alternatives both fail.",
+      "clause": "universal-union-conjecture",
+      "conclusion": "The source claims equality of sets, which gives both directions of the equivalence. A member of either endpoint class supplies a nonpositive witness through exponent zero or the threshold.",
+      "definitions": "Membership in A396596 is represented by the existence of a strict record at a nonpositive real exponent. The two named endpoint classes are a zero record and an eventual negative record.",
+      "dependencies": "The target expands membership through its two local definitions and the two endpoint predicates. The source conjecture remains a single closed proposition.",
+      "hypotheses": "Candidate positivity is the sole outer guard. The exponent constraint on the left includes zero and the threshold in the eventual condition is negative.",
+      "nonvacuity": "The outer domain contains one and every larger natural. The zero exponent is admissible and each negative threshold can itself be used as an exponent.",
+      "quantifiers": "The outer universal quantifier ranges over positive naturals. The left side asks for one nonpositive real exponent for the candidate and the right side permits a candidate-dependent threshold.",
+      "scope_and_credit": "The complete union conjecture is attributed to Hal M. Switkay. His separately posed question about the least counterexample requires a minimum.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9871b4459d3830c217faad172246228fd25be5ff3c106fd9ba8bf3946266f848",
+  "repository": "lean4human/L4H-20261210-231506-9512-SwitkayDivisorPowerRecordUnionConjecture",
+  "reviewer_operation": "site-review-2SWh9XgF38TaHOKv6Q0x1RoISQst45QbCTvhCF4-HZI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The NAME and first COMMENTS paragraph of OEIS A396596 identify the divisor-power record sequence and claim equality with the union of the zero-exponent and eventual negative-exponent record classes. The frozen manuscript and Lean declaration preserve positive candidates and predecessors, strict inequality at the same real exponent, both directions of the union equality, and the boundary at one. The cited A095848 wording specifies the eventual negative class. Switkay’s later counterexample concerns this same universal claim, as does the fixed Trureturing declaration. The minimum question in the second COMMENTS paragraph asks for the least counterexample over all negative real exponents and has its own original wording and scope.",
+  "source_digest": "f346927225ec0a395c6865ef058f7410e692a20bb292b4b993923bee37c5c1bd",
+  "target_id": "proposition"
+}

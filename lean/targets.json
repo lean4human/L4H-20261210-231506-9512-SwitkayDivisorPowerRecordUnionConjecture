@@ -24,6 +24,30 @@
           "value": "该猜想询问两类合成数是否已经涵盖非正实指数下的全部约数幂和纪录。"
         }
       },
+      "review": {
+        "boundary_cases": "At one the positive predecessor set is empty. Exponent zero counts positive divisors, ties fail strictness, and the negative threshold is included in its half-line.",
+        "correspondence": {
+          "conclusion": "A positive natural is a strict record at some nonpositive real exponent if and only if it is highly composite or deeply composite.",
+          "correspondence": "The quantified Lean equivalence is membership equality for the original union. The English and Chinese statements preserve the same domains, inequalities and quantifier order.",
+          "definitions": "The target uses all positive divisors, casts them to the reals, compares sums strictly at the same exponent, and defines the endpoint classes via zero and eventual negative records.",
+          "hypotheses": "The candidate is a positive natural, comparisons cover all its smaller positive naturals, and the exponents and eventual threshold are real.",
+          "reviewer": "site-review-2SWh9XgF38TaHOKv6Q0x1RoISQst45QbCTvhCF4-HZI",
+          "scope": "This review covers the historical conjecture. Switkay’s October comment also asks for the least counterexample over negative exponents, which is a separate extremal problem.",
+          "source_statement": "OEIS A396596 revision 73 preserves Switkay’s assertion in the first COMMENTS paragraph that its sequence equals the union of the highly composite and deeply composite numbers."
+        },
+        "dependencies": "The frozen target uses Mathlib’s real powers and finite positive divisor sets. The OEIS revision supplies the conjecture and the fixed Trureturing declaration supplies its negation.",
+        "domains": "Candidates, predecessors and divisors are positive naturals. Exponents, thresholds and divisor-power sums are real.",
+        "evidence": {
+          "audit_sha256": "63f60f4e3429e04fe6883ec1567daaf5f2aa9f9d315918e0821c3c074c91e751",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9871b4459d3830c217faad172246228fd25be5ff3c106fd9ba8bf3946266f848"
+        },
+        "nonvacuity": "One satisfies both sides for concrete exponents. The real domain of eventuality is nonempty for every negative threshold and larger candidates have positive predecessors.",
+        "preparer": "site-publication-835ec1bd58faba73a92f792d60b0631b7c040769",
+        "reviewer": "site-review-2SWh9XgF38TaHOKv6Q0x1RoISQst45QbCTvhCF4-HZI",
+        "source_sha256": "f346927225ec0a395c6865ef058f7410e692a20bb292b4b993923bee37c5c1bd",
+        "target_digest": "aca1238c89c16e9a488cb755b3223b46b4154f96c1d19bb6a5ac28b25d8fb699"
+      },
       "source": {
         "authors": [
           "Hal M. Switkay"
@@ -34,7 +58,7 @@
         "revision": "835ec1bd58faba73a92f792d60b0631b7c040769",
         "sha256": "f346927225ec0a395c6865ef058f7410e692a20bb292b4b993923bee37c5c1bd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "aca1238c89c16e9a488cb755b3223b46b4154f96c1d19bb6a5ac28b25d8fb699"
     }
   }
